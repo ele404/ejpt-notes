@@ -19,7 +19,7 @@ The sequence I use:
 
 1. **All TCP ports, open only, fast**: find what is open quickly.
 2. **Version and default scripts on the open ports**: `-sV -sC` against the specific open ports, not `-p-`.
-3. **Top UDP ports**: a quick UDP pass catches SNMP, DNS, TFTP, SNMP.
+3. **Top UDP ports**: a quick UDP pass catches SNMP, DNS and TFTP.
 
 Things worth remembering:
 - `-Pn` when the host is known up but blocks ping, so nmap does not skip it.

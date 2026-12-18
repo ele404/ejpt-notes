@@ -24,9 +24,21 @@ Since the March 2026 update the exam has 45 questions and more weight on reconna
 ```
 methodology/     the method I follow, from scope to notes
 domains/         commands and concepts per exam domain
-cheatsheets/     quick references (ports, file transfer, shells, pivoting)
+cheatsheets/     quick references (Linux, nmap, recon, Metasploit, ports, file transfer, shells, pivoting)
 writeups/        lab write-ups, structured like a small report
 ```
+
+## Cheatsheets
+
+| File | Content |
+|---|---|
+| [linux.md](cheatsheets/linux.md) | Linux command line: the LPI Linux Essentials syllabus plus what to check on a Linux target |
+| [nmap.md](cheatsheets/nmap.md) | discovery, scan types, NSE scripts, timing, output, my scanning flow |
+| [recon.md](cheatsheets/recon.md) | passive and active reconnaissance: DNS, certificate transparency, dorks, banner grabbing |
+| [metasploit.md](cheatsheets/metasploit.md) | database, modules, sessions, Meterpreter, pivoting |
+| [ports.md](cheatsheets/ports.md) | common ports and what to check first |
+| [file-transfer.md](cheatsheets/file-transfer.md) | moving files to and from a target |
+| [shells-and-pivoting.md](cheatsheets/shells-and-pivoting.md) | stable shells and reaching internal networks |
 
 ## How I use it during preparation
 
