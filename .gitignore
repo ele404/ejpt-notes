@@ -1,0 +1,33 @@
+# Files that must never end up in a public notes repo.
+
+# Lab VPN configs and keys: they contain personal credentials
+*.ovpn
+*.conf.ovpn
+*.key
+*.pem
+id_rsa*
+id_ed25519*
+
+# Raw tool output: write the lesson in the notes, keep the output local
+*.nmap
+*.gnmap
+*.xml
+recon/
+scans/
+results/
+*.pcap
+*.pcapng
+
+# Anything captured from a target
+loot/
+*.hash
+*.hashes
+# only data files: a note called password-attacks.md must still be committed
+*creds*.txt
+*password*.txt
+*passwords*.lst
+*.kdbx
+
+# Editors and OS
+.DS_Store
+*.swp

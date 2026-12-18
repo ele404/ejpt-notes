@@ -50,6 +50,10 @@ writeups/        lab write-ups, structured like a small report
 
 My own enumeration tools live in separate repositories ([reconmap](https://github.com/ele404/reconmap), [pentest-scripts](https://github.com/ele404/pentest-scripts)). These notes mostly use the standard Kali tools, because that is what an exam environment has, and because an exam is not the place to debug your own code. The custom tools are for building understanding and for the portfolio; the exam runs on nmap, nikto, gobuster, hydra, Metasploit and the like.
 
+## What never goes in here
+
+The `.gitignore` keeps lab VPN configs (`.ovpn`, keys), raw tool output (`.nmap`, `.gnmap`, `.xml`, captures) and anything taken from a target (`loot/`, hash and credential files) out of the repository. The lesson goes in the notes; the raw output stays on my machine.
+
 ## Disclaimer
 
 Everything here is for authorized testing only: labs, exams, CTFs, and systems I own or have written permission to test. The techniques are standard and documented; using them against systems you do not have permission to test may be a crime.

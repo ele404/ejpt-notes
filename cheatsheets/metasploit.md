@@ -95,7 +95,7 @@ Payload names:
 |---|---|
 | `scanner/portscan/tcp` | port scan from inside Metasploit (useful through a pivot) |
 | `scanner/smb/smb_version`, `smb_enumshares`, `smb_enumusers` | SMB |
-| `scanner/ftp/ftp_version`, `anonymous` | FTP |
+| `scanner/ftp/ftp_version`, `ftp_anonymous` | FTP |
 | `scanner/http/http_version`, `dir_scanner`, `robots_txt` | web |
 | `scanner/ssh/ssh_version` | SSH |
 | `scanner/mysql/mysql_version` | MySQL |
@@ -157,13 +157,14 @@ run
 When a compromised host can reach a network I cannot (see [shells-and-pivoting.md](shells-and-pivoting.md)):
 
 ```
-run autoroute -s 172.16.5.0/24          # inside Meterpreter: route that subnet through this session
-# or from msfconsole:
-use post/multi/manage/autoroute
+use post/multi/manage/autoroute         # route the session's subnets through it
 set SESSION 1
+set SUBNET 172.16.5.0                   # optional: without it, every subnet the host knows
+set NETMASK 255.255.255.0               # the default; SUBNET is the network address only
 run
 
 route print                             # check the route
+# (the old Meterpreter command "run autoroute -s ..." is a deprecated script: use the module)
 
 use auxiliary/scanner/portscan/tcp      # scan the internal network through the pivot
 set RHOSTS 172.16.5.0/24

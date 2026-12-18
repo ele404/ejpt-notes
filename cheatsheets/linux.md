@@ -1,6 +1,6 @@
 # Linux command line
 
-Everything from the LPI Linux Essentials (010-160) syllabus, plus the commands I actually use on a box during a lab. The first half is "how Linux works", the second half is "what to look at on a Linux target".
+The topics of the LPI Linux Essentials 010-160 objectives (version 1.6), checked against the official list, plus the commands I actually use on a box during a lab. The first half is "how Linux works", the second half is "what to look at on a Linux target".
 
 ## 1. Shell basics
 
@@ -46,7 +46,8 @@ The filesystem tree (FHS):
 | `/home/user` (`~`) | user files; `/root` is root's home |
 | `/etc` | system configuration (text files) |
 | `/var/log` | logs |
-| `/tmp` | temporary files, writable by everyone (sticky bit) |
+| `/tmp` | temporary files, writable by everyone (sticky bit); often emptied at boot |
+| `/var/tmp` | temporary files that survive a reboot (also sticky) |
 | `/bin`, `/usr/bin` | commands; `/sbin`, `/usr/sbin` admin commands |
 | `/opt` | software installed outside the package manager |
 | `/dev` | devices as files (`/dev/sda`, `/dev/null`) |
@@ -68,6 +69,8 @@ stat notes.txt           # size, owner, permissions, timestamps
 ```
 
 Absolute path: starts from `/`. Relative path: starts from where I am (`./script.sh`, `../notes`).
+
+Names are case-sensitive: `Notes.txt`, `notes.txt` and `NOTES.TXT` are three different files. `ls -d dir/` lists the directory itself instead of its content (useful with `-l` to see its permissions).
 
 Creating, copying, moving, deleting:
 
@@ -119,6 +122,8 @@ grep -oE "[0-9]{1,3}(\.[0-9]{1,3}){3}" scan.txt | sort -u   # extract IPs
 ```
 
 Regex basics: `^` start, `$` end, `.` any char, `*` zero or more, `+` one or more (`-E`), `[abc]` a set, `[^abc]` not in set, `\` escape.
+
+Basic vs extended: plain `grep` uses basic regular expressions, where `+ ? | ( ) { }` are literal characters unless escaped (`\+`, `\|`). `grep -E` (extended) gives them their special meaning without backslashes.
 
 Finding files:
 
@@ -191,6 +196,15 @@ The pieces:
 | `while read line; do ... done < file` | loop over lines of a file |
 | `exit 1` | stop the script with an error code |
 
+### Editors (to write the scripts)
+
+| Editor | Essentials |
+|---|---|
+| `nano` | type normally; `Ctrl+O` then Enter saves, `Ctrl+X` exits, `Ctrl+W` searches |
+| `vi` / `vim` | starts in command mode: `i` to insert, `Esc` back to commands, `:w` save, `:q` quit, `:wq` save and quit, `:q!` quit without saving, `/word` search |
+
+`vi` is worth knowing because it is on almost every Linux box, including minimal ones where nano is missing.
+
 ## 7. The system: hardware, processes, logs
 
 ```bash
@@ -202,7 +216,12 @@ lsblk ; lsusb ; lspci    # block devices, USB, PCI
 cat /proc/cpuinfo        # /proc: kernel info as files
 dmesg | tail             # kernel messages (hardware, drivers)
 uptime                   # how long it has been running, load average
+lsmod                    # loaded kernel modules (drivers)
+lsblk -f                 # disks, partitions and their filesystems
+sudo fdisk -l            # partition tables (needs root)
 ```
+
+Hardware in one paragraph: the CPU runs the code, RAM holds running programs (lost at power off), storage keeps data (HDD spinning disk, SSD/NVMe flash, faster). A disk is split into partitions, each with a filesystem (ext4, xfs, vfat for the EFI partition) mounted somewhere in the tree (`/`, `/boot`, `/home`). Drivers are kernel modules that let the kernel talk to a device; `/boot` holds the kernel itself.
 
 Processes:
 
@@ -250,7 +269,11 @@ host example.com ; dig example.com ; nslookup example.com
 curl -I http://10.10.10.5/      # HTTP headers only
 wget http://10.10.10.5/file.txt
 nc -nv 10.10.10.5 80     # raw TCP connection (banner grabbing)
+ip -6 a ; ping -6 ::1    # IPv6 addresses; ::1 is the IPv6 loopback (127.0.0.1 in IPv4)
+host -t AAAA example.com # IPv6 address of a name
 ```
+
+A socket is one end of a connection: IP address + port + protocol. That is what `ss` lists. IPv4 addresses are 32 bits (`192.168.1.10/24`), IPv6 addresses 128 bits (`fe80::1/64` is link-local, only valid on the local network).
 
 ## 9. Users, groups and permissions
 
@@ -283,7 +306,10 @@ sudo passwd alice
 sudo usermod -aG sudo alice            # add to a group (-a = append, keep the others)
 sudo groupadd analysts
 sudo userdel -r alice                  # -r removes the home too
+ls -a /etc/skel                        # template copied into every new home (.bashrc, .profile)
 ```
+
+User types: root (uid 0, can do anything), standard users (uid 1000 and up on Debian/Ubuntu) and system users (low uids, no login shell) that exist only to run services such as `www-data` or `sshd`.
 
 Permissions: `ls -l` shows `-rwxr-x---`: type, then owner / group / others.
 
@@ -330,8 +356,13 @@ Things that usually lead somewhere: a sudo rule on a program that can run comman
 
 ## 11. Linux and open source (theory part of Linux Essentials)
 
-- **Distributions**: Debian family (Debian, Ubuntu, Kali; `.deb`, `apt`), Red Hat family (RHEL, Fedora, Rocky; `.rpm`, `dnf`), SUSE (`zypper`). Kali is Debian-based.
-- **Licences**: GPL is copyleft (derived work must stay GPL and share its source); MIT, BSD and Apache are permissive (reuse allowed, even in closed software, keeping the notice). My repos use MIT.
-- **Free software vs open source**: the same code in practice; the FSF focuses on user freedom, the OSI on the development model.
-- **Desktop vs server**: servers usually run without a GUI and are managed over SSH.
-- **Cloud**: most cloud servers run Linux, which is why all of this matters for cloud work too.
+- **History**: Linus Torvalds released the Linux kernel in 1991; combined with the GNU tools it became a complete operating system. "Linux" is strictly the kernel, a distribution is kernel + tools + package manager + defaults.
+- **Distributions**: Debian family (Debian, Ubuntu, Kali, Linux Mint; `.deb`, `dpkg`, `apt`), Red Hat family (RHEL, Fedora, Rocky, AlmaLinux; `.rpm`, `rpm`, `dnf`/`yum`), SUSE (openSUSE, SLES; `zypper`). Kali is Debian-based.
+- **Embedded and cloud**: Android runs on the Linux kernel; Raspberry Pi OS is a Debian derivative for the Raspberry Pi; most cloud servers and containers run Linux.
+- **Release cycles**: LTS releases (Ubuntu every two years, 5 years of standard support) for stability, regular releases for newer software; beta versions are for testing, stable versions for real use.
+- **Choosing an OS**: Windows and macOS are proprietary, with one vendor deciding updates and hardware support; Linux is free to inspect and modify, with many distributions to choose from. Servers usually run Linux without a GUI and are managed over SSH.
+- **Major open source applications**: LibreOffice (office), Firefox and Chromium (browsers), Thunderbird (email), GIMP and Inkscape (graphics), VLC (media); on servers Apache and nginx (web), MariaDB/MySQL and PostgreSQL (databases), Samba (Windows file sharing), NFS (Unix file sharing); languages such as C, Python, Java, JavaScript, PHP and shell.
+- **Licences**: GPL is copyleft (if you distribute a modified version, it must stay GPL and come with its source); MIT, BSD and Apache are permissive (reuse allowed, even in closed software, keeping the notice). My repos use MIT.
+- **FSF and OSI**: the Free Software Foundation defends software freedom (the four freedoms: run, study, share, modify); the Open Source Initiative approves open source licences and focuses on the development model. "FOSS"/"FLOSS" cover both.
+- **Business models**: selling support and subscriptions (Red Hat), hosting the software as a service, dual licensing (free GPL version plus a paid commercial licence), paid extra features on top of an open core.
+- **ICT skills and privacy**: use a password manager and a different password per site, turn on multi-factor authentication, keep the system updated; browsers store cookies and history (private mode does not hide traffic from the network, only from the local history); know where your data goes when you use cloud services.

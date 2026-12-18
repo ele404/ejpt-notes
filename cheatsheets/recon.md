@@ -21,7 +21,7 @@ whatweb http://example.com             # CMS, server, frameworks (this one is ac
 
 ```bash
 whois example.com          # registrar, dates, name servers, sometimes contacts
-whois 93.184.215.14        # who owns an IP range
+whois 203.0.113.10         # who owns an IP range (here a documentation address; use the target's)
 ```
 
 - DNSDumpster (dnsdumpster.com): DNS records and a map of hosts.
@@ -79,7 +79,8 @@ A successful zone transfer gives every host name in the zone at once: it is a fi
 Subdomain brute force against the DNS server:
 
 ```bash
-gobuster dns -d example.com -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt
+gobuster dns --do example.com -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt
+# gobuster 3.7+ uses --do (--domain); older versions used -d. Check with: gobuster dns --help
 dnsrecon -d example.com -D wordlist.txt -t brt
 ```
 
