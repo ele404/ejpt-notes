@@ -22,7 +22,7 @@ Since the March 2026 update the exam has 45 questions and more weight on reconna
 ## Layout
 
 ```
-methodology/     the method I follow, from scope to notes
+methodology/     the method I follow, plus the exam-day field guide
 notes/           study notes, one file per course module (01-12)
 domains/         the same material summarised by exam domain, with weights
 cheatsheets/     quick references (Linux, nmap, recon, Metasploit, ports, file transfer, shells, pivoting)
@@ -61,6 +61,10 @@ The notes are written from my own study of the INE PTS course, public documentat
 | [ports.md](cheatsheets/ports.md) | common ports and what to check first |
 | [file-transfer.md](cheatsheets/file-transfer.md) | moving files to and from a target |
 | [shells-and-pivoting.md](cheatsheets/shells-and-pivoting.md) | stable shells and reaching internal networks |
+
+## On exam day
+
+[methodology/exam-field-guide.md](methodology/exam-field-guide.md) is the one page I keep open during the exam: for each phase, the first command to run, what to read in the output, and which file has the follow-ups. It is a decision tree, not a script, because the lab is dynamic.
 
 ## How I use it during preparation
 

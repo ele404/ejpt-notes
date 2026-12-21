@@ -2,6 +2,8 @@
 
 The order I follow on every target. The point is not to skip steps under time pressure: most "stuck" moments are an enumeration step done too fast.
 
+> For exam day, the condensed decision tree is in [exam-field-guide.md](exam-field-guide.md): first command per phase, what to read, where the follow-ups are. This file is the reasoning behind it.
+
 ## 0. Before anything
 
 - Write the scope at the top of my notes: which networks and hosts are in scope, which are not, how long I have.
