@@ -1,8 +1,27 @@
 # ejpt-notes
 
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
+![Cert](https://img.shields.io/badge/cert-eJPT%20%7C%20INE%20PTS-1f6feb)
+![Focus](https://img.shields.io/badge/focus-cloud%20security-0aa)
+
 My study notes for the INE eJPT (Junior Penetration Tester) certification: methodology, command references by exam domain, and lab write-ups. Public so I can find them from any machine, and as a record of how I prepare.
 
 > **No exam content here.** These are my own notes from training material, public documentation and retired labs. Nothing in this repository comes from the certification exam, and I do not share exam questions, flags or answers. Write-ups cover retired machines and labs I built myself, never active targets.
+
+## Contents
+
+- [Study roadmap](roadmap.md) — phase-by-phase plan with practice rooms
+- [Study notes by module](#study-notes-by-module) (01-12) · [by exam domain](#why-this-exists)
+- [Cheatsheets](#cheatsheets) · [Tools index](tools.md)
+- [On exam day](#on-exam-day) · [Quick recall](quick-recall.md)
+- [From eJPT to the cloud](cloud/ejpt-to-cloud.md) — where I am taking this next
+- Method: [workflow](methodology/00-workflow.md) · [mistakes log](methodology/mistakes-log.md)
+
+## Method at a glance
+
+<img src="assets/methodology.svg" alt="eJPT methodology flow" width="430">
+
+The same loop on every host: discover, scan, enumerate, exploit, post-exploit, and when a host has a second network interface, [pivot](assets/pivoting.svg) and repeat on the subnet behind it.
 
 ## Why this exists
 
@@ -22,10 +41,15 @@ Since the March 2026 update the exam has 45 questions and more weight on reconna
 ## Layout
 
 ```
-methodology/     the method I follow, plus the exam-day field guide
+roadmap.md       phase-by-phase study plan with practice rooms
 notes/           study notes, one file per course module (01-12)
 domains/         the same material summarised by exam domain, with weights
-cheatsheets/     quick references (Linux, nmap, recon, Metasploit, ports, file transfer, shells, pivoting)
+cheatsheets/     quick references (nmap, enumeration, web, password attacks, privesc, windows...)
+tools.md         every tool by phase, linked to its cheatsheet
+methodology/     the method I follow, plus the exam-day field guide
+quick-recall.md  one page to skim in the last days
+cloud/           how the eJPT fundamentals map to cloud security (my direction)
+assets/          diagrams
 writeups/        lab write-ups, structured like a small report
 ```
 

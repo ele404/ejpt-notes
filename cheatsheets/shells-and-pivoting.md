@@ -15,6 +15,8 @@ Concepts for turning access into a usable shell and reaching further into a netw
 
 ## Pivoting (the exam's favourite twist)
 
+<img src="../assets/pivoting.svg" alt="Pivoting through a compromised host" width="520">
+
 The idea: some targets are only reachable through a machine you already control.
 
 1. You compromise host A, which sits on your network and on an internal network.
