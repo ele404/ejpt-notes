@@ -24,6 +24,8 @@ Common ports and what to do when you find them. Not exhaustive; the ones that co
 | 6379 | Redis | Unauthenticated access is common and powerful |
 | 8080 / 8443 / 8000 | HTTP alt | Same as 80/443; often admin panels and dev apps |
 
+The commands per service are in [enumeration.md](enumeration.md); web ports in [web.md](web.md).
+
 ## Reminders
 
 - Non-standard ports hide standard services. A full TCP scan plus `-sV` catches them; the port number is a hint, the version scan is the truth.

@@ -2,7 +2,7 @@
 
 Getting a foothold on a Windows or Linux host by exploiting a service, a known CVE or a misconfiguration, then raising privileges once inside. Authorized lab targets only (Metasploitable, retired TryHackMe/HTB boxes, VMs I own).
 
-This is the heaviest exam domain. The commands live in the [metasploit](../cheatsheets/metasploit.md), [shells-and-pivoting](../cheatsheets/shells-and-pivoting.md) and [linux](../cheatsheets/linux.md) cheatsheets; this is the map of techniques.
+This is the heaviest exam domain. The commands live in the [enumeration](../cheatsheets/enumeration.md), [privilege-escalation](../cheatsheets/privilege-escalation.md), [password-attacks](../cheatsheets/password-attacks.md), [windows](../cheatsheets/windows.md) and [metasploit](../cheatsheets/metasploit.md) cheatsheets; this is the map of techniques.
 
 ## Windows: frequently exploited services
 

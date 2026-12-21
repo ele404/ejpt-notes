@@ -2,7 +2,7 @@
 
 Port scanning tells you a service is there. Enumeration is getting that service to tell you something useful: versions, usernames, shares, configuration, anything readable without credentials. This is the skill the exam tests hardest, because most footholds start with something a service leaked.
 
-Two ways to enumerate each service: dedicated tools plus nmap scripts, and Metasploit auxiliary modules. The [nmap](../cheatsheets/nmap.md) and [metasploit](../cheatsheets/metasploit.md) cheatsheets have the commands; this is the per-service thinking.
+Two ways to enumerate each service: dedicated tools plus nmap scripts, and Metasploit auxiliary modules. The commands live in [cheatsheets/enumeration.md](../cheatsheets/enumeration.md) (per service) and [cheatsheets/metasploit.md](../cheatsheets/metasploit.md); this is the per-service thinking.
 
 ## The mindset
 

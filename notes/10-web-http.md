@@ -46,6 +46,10 @@ wpscan --url http://TARGET --enumerate vp,u      # vulnerable plugins and users
 
 The course introduces the OWASP-style risk categories: injection (SQLi, command injection), broken authentication, broken access control, XSS, security misconfiguration, sensitive data exposure. The eJPT stays at the introductory level: recognise them, find the obvious cases, use the standard tool. Deeper web testing is the next certification's territory.
 
+## Commands
+
+All the commands for this module are in [cheatsheets/web.md](../cheatsheets/web.md).
+
 ## Tooling note
 
 Burp Suite (Community) is the hub for anything manual: proxy, repeater, decoder. Install it, learn the proxy and repeater tabs. For the exam, `curl`, `gobuster`/`ffuf`, `nikto` and `wpscan` cover most of what is asked.
