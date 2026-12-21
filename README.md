@@ -17,16 +17,38 @@ The eJPT has four domains, with these weights (INE, 2026):
 | Host and Network Auditing | 25% | [domains/host-network-auditing.md](domains/host-network-auditing.md) |
 | Web Application Penetration Testing | 15% | [domains/web-application-pentesting.md](domains/web-application-pentesting.md) |
 
-Since the March 2026 update the exam has 45 questions and more weight on reconnaissance and web (Nikto, Gobuster, directory discovery, CMS and WordPress). The 48-hour practical format is unchanged.
+Since the March 2026 update the exam has 45 questions and more weight on reconnaissance and web (Nikto, Gobuster, directory discovery, CMS and WordPress), plus new introductory content on social engineering and using generative AI during an engagement. The 48-hour practical format and the 70% pass mark (with a minimum in each domain) are unchanged.
 
 ## Layout
 
 ```
 methodology/     the method I follow, from scope to notes
-domains/         commands and concepts per exam domain
+notes/           study notes, one file per course module (01-12)
+domains/         the same material summarised by exam domain, with weights
 cheatsheets/     quick references (Linux, nmap, recon, Metasploit, ports, file transfer, shells, pivoting)
 writeups/        lab write-ups, structured like a small report
 ```
+
+Two ways in: `notes/` follows the course module by module (the order I study in), `domains/` groups the same ground by exam domain and weight (the order I revise in). The `notes/` files link down to the cheatsheets for the actual commands.
+
+## Study notes by module
+
+| # | Module | Exam domain |
+|---|---|---|
+| [01](notes/01-information-gathering.md) | Information Gathering | Assessment Methodologies |
+| [02](notes/02-footprinting-scanning.md) | Footprinting and Scanning | Assessment Methodologies |
+| [03](notes/03-enumeration.md) | Enumeration | Assessment Methodologies |
+| [04](notes/04-vulnerability-assessment.md) | Vulnerability Assessment | Assessment Methodologies |
+| [05](notes/05-auditing-fundamentals.md) | Auditing Fundamentals | Auditing |
+| [06](notes/06-system-host-based-attacks.md) | System and Host-Based Attacks | Host & Network PT |
+| [07](notes/07-metasploit.md) | The Metasploit Framework | Host & Network PT |
+| [08](notes/08-exploitation.md) | Exploitation | Host & Network PT |
+| [09](notes/09-post-exploitation.md) | Post-Exploitation | Auditing / Host & Network PT |
+| [10](notes/10-web-http.md) | Web Applications and HTTP | Web Application PT |
+| [11](notes/11-social-engineering.md) | Social Engineering | Host & Network PT (2026) |
+| [12](notes/12-ai-for-pentesters.md) | Generative AI for Pentesters | Cross-cutting (2026) |
+
+The notes are written from my own study of the INE PTS course, public documentation and retired labs, in my own words. No slides, transcripts or exam material are copied here.
 
 ## Cheatsheets
 
@@ -42,9 +64,14 @@ writeups/        lab write-ups, structured like a small report
 
 ## How I use it during preparation
 
-1. Follow [methodology/00-workflow.md](methodology/00-workflow.md) on every lab, even easy ones, so the method becomes a habit.
-2. When I get stuck, I do not add a note "try harder": I add the specific command or idea that unblocked me, under the right domain.
-3. After each lab I write a short write-up and, honestly, a line in [methodology/mistakes-log.md](methodology/mistakes-log.md) about what I wasted time on.
+1. Read the module note, then do the matching practice. Each note ends with a short list of TryHackMe rooms for that topic.
+2. Follow [methodology/00-workflow.md](methodology/00-workflow.md) on every lab, even easy ones, so the method becomes a habit.
+3. When I get stuck, I do not add a note "try harder": I add the specific command or idea that unblocked me, in the right module.
+4. After each lab I write a short write-up and, honestly, a line in [methodology/mistakes-log.md](methodology/mistakes-log.md) about what I wasted time on.
+
+## Practice alongside the notes
+
+Reading is not enough for a practical exam. I pair these notes with hands-on labs, mostly the [TryHackMe Jr Penetration Tester path](https://tryhackme.com/path/outline/jrpenetrationtester), which covers enumeration, exploitation, web and privilege escalation in guided rooms, plus retired HTB and Metasploitable targets. Each module note lists the rooms that fit it. Every lab is a writeup opportunity: what I found, which tool, what the technique exploits.
 
 ## A note on the tools
 

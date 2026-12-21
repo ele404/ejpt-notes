@@ -2,6 +2,8 @@
 
 Post-exploitation: once you are on a host, what do you learn and gather. Credential harvesting, enumerating information from files, file transfers.
 
+> **Course-module notes for this domain:** [09 Post-Exploitation](../notes/09-post-exploitation.md) is the core. [05 Auditing Fundamentals](../notes/05-auditing-fundamentals.md) covers the audit-and-compliance side (security auditing vs pentest, Lynis, GRC). This page is the domain-level summary.
+
 ## Situational awareness
 
 The first questions on any shell:

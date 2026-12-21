@@ -2,6 +2,8 @@
 
 Information gathering, scanning, enumeration, vulnerability identification. This is the foundation: the other domains depend on doing this well.
 
+> **Course-module notes for this domain:** [01 Information Gathering](../notes/01-information-gathering.md) · [02 Footprinting and Scanning](../notes/02-footprinting-scanning.md) · [03 Enumeration](../notes/03-enumeration.md) · [04 Vulnerability Assessment](../notes/04-vulnerability-assessment.md) · [05 Auditing Fundamentals](../notes/05-auditing-fundamentals.md). This page is the domain-level summary; the `notes/` files are the detailed study notes per course module.
+
 ## Scoping and reconnaissance
 
 - **Passive first**: what can I learn without touching the target? DNS records, certificate transparency logs (crt.sh), public info. For the exam the target is a lab network, so this is short, but the habit matters.
