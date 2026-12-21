@@ -43,23 +43,23 @@ Go down your open-port list. For each, the first thing to look at, then the file
 
 | Port | First look | Where the commands are |
 |---|---|---|
-| 21 FTP | anonymous login; version | [notes/03](../notes/03-enumeration.md), [ports.md](../cheatsheets/ports.md) |
+| 21 FTP | anonymous login; version | [enumeration.md](../cheatsheets/enumeration.md) |
 | 22 SSH | version; auth methods (use once you have creds) | [notes/03](../notes/03-enumeration.md) |
-| 25 SMTP | banner; user enumeration (VRFY/RCPT) | [notes/03](../notes/03-enumeration.md) |
+| 25 SMTP | banner; user enumeration (VRFY/RCPT) | [enumeration.md](../cheatsheets/enumeration.md) |
 | 53 DNS | zone transfer (AXFR); reverse lookups | [recon.md](../cheatsheets/recon.md) |
-| 80/443 HTTP(S) | full web pass (section below) | [notes/10](../notes/10-web-http.md) |
-| 111 rpcbind | `rpcinfo`; points to NFS | [ports.md](../cheatsheets/ports.md) |
-| 139/445 SMB | shares, null session, version, users | [notes/03](../notes/03-enumeration.md), [notes/06](../notes/06-system-host-based-attacks.md) |
-| 161 SNMP (UDP) | community `public`; dumps host info | [ports.md](../cheatsheets/ports.md) |
-| 2049 NFS | `showmount -e`; world-readable exports | [ports.md](../cheatsheets/ports.md) |
-| 3306 MySQL / 1433 MSSQL / 5432 Postgres | version; default/weak creds (if allowed) | [notes/03](../notes/03-enumeration.md) |
+| 80/443 HTTP(S) | full web pass (section below) | [web.md](../cheatsheets/web.md) |
+| 111 rpcbind | `rpcinfo`; points to NFS | [enumeration.md](../cheatsheets/enumeration.md) |
+| 139/445 SMB | shares, null session, version, users | [enumeration.md](../cheatsheets/enumeration.md) |
+| 161 SNMP (UDP) | community `public`; dumps host info | [enumeration.md](../cheatsheets/enumeration.md) |
+| 2049 NFS | `showmount -e`; world-readable exports | [enumeration.md](../cheatsheets/enumeration.md) |
+| 3306 MySQL / 1433 MSSQL / 5432 Postgres | version; default/weak creds (if allowed) | [enumeration.md](../cheatsheets/enumeration.md) |
 | 3389 RDP | version; creds if found | [notes/06](../notes/06-system-host-based-attacks.md) |
 | 5985/5986 WinRM | command exec with valid creds | [notes/06](../notes/06-system-host-based-attacks.md) |
 | 6379 Redis / 5900 VNC | unauthenticated access is common | [ports.md](../cheatsheets/ports.md) |
 
 **Rule:** unauthenticated/anonymous/null/default access first, on every service — fastest wins.
 
-**Web port?** fingerprint (`whatweb`) → `nikto` → content discovery (`gobuster`/`ffuf`) → read `robots.txt`, source, errors → if CMS, enumerate it (`wpscan`). **→** [notes/10](../notes/10-web-http.md).
+**Web port?** fingerprint (`whatweb`) → `nikto` → content discovery (`gobuster`/`ffuf`) → read `robots.txt`, source, errors → if CMS, enumerate it (`wpscan`). **→** [web.md](../cheatsheets/web.md).
 
 ## 4. Find the way in
 
@@ -73,8 +73,8 @@ Go down your open-port list. For each, the first thing to look at, then the file
 1. **Upgrade the shell** first (PTY trick) → [shells-and-pivoting.md](../cheatsheets/shells-and-pivoting.md).
 2. **Situational awareness:** `whoami`/`id`, OS + patch level, interfaces/routes, listening ports. **A second network interface means there is a pivot to do.**
 3. **Local enumeration** (automate, then read): WinPEAS / LinPEAS.
-4. **Privilege escalation** → [notes/06](../notes/06-system-host-based-attacks.md): Linux = `sudo -l`, SUID (`find / -perm -4000`), cron, kernel. Windows = `whoami /priv`, token/UAC, kernel, services.
-5. **Credentials:** dump hashes (Pass-the-Hash even without cracking), read config files/history/keys. **Reused creds move you sideways.** **→** [notes/09](../notes/09-post-exploitation.md).
+4. **Privilege escalation** → [privilege-escalation.md](../cheatsheets/privilege-escalation.md): Linux = `sudo -l`, SUID (`find / -perm -4000`), cron, kernel. Windows = `whoami /priv`, token/UAC, kernel, services.
+5. **Credentials:** dump hashes (Pass-the-Hash even without cracking), crack offline, read config files/history/keys. **Reused creds move you sideways.** **→** [password-attacks.md](../cheatsheets/password-attacks.md), [notes/09](../notes/09-post-exploitation.md).
 6. **File transfer** both ways → [cheatsheets/file-transfer.md](../cheatsheets/file-transfer.md).
 7. **Pivot:** route tools through the host (`autoroute`, `portfwd`, SOCKS + proxychains), then **start section 2 again** against the newly reachable subnet. **→** [shells-and-pivoting.md](../cheatsheets/shells-and-pivoting.md), [notes/09](../notes/09-post-exploitation.md).
 

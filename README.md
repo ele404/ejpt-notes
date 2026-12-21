@@ -57,7 +57,12 @@ The notes are written from my own study of the INE PTS course, public documentat
 | [linux.md](cheatsheets/linux.md) | Linux command line: the LPI Linux Essentials syllabus plus what to check on a Linux target |
 | [nmap.md](cheatsheets/nmap.md) | discovery, scan types, NSE scripts, timing, output, my scanning flow |
 | [recon.md](cheatsheets/recon.md) | passive and active reconnaissance: DNS, certificate transparency, dorks, banner grabbing |
+| [enumeration.md](cheatsheets/enumeration.md) | per-service enumeration commands: SMB, FTP, SNMP, NFS, SMTP, databases, LDAP |
+| [web.md](cheatsheets/web.md) | web port testing: fingerprint, Nikto, content discovery, vhosts, WordPress |
 | [metasploit.md](cheatsheets/metasploit.md) | database, modules, sessions, Meterpreter, pivoting |
+| [password-attacks.md](cheatsheets/password-attacks.md) | online guessing (where allowed) and offline cracking: hydra, John, hashcat, Pass-the-Hash |
+| [privilege-escalation.md](cheatsheets/privilege-escalation.md) | Linux and Windows privesc: what to enumerate, common wins, GTFOBins |
+| [windows.md](cheatsheets/windows.md) | Windows command line and on-target enumeration (the counterpart to linux.md) |
 | [ports.md](cheatsheets/ports.md) | common ports and what to check first |
 | [file-transfer.md](cheatsheets/file-transfer.md) | moving files to and from a target |
 | [shells-and-pivoting.md](cheatsheets/shells-and-pivoting.md) | stable shells and reaching internal networks |
