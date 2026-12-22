@@ -1,4 +1,4 @@
-"""Checks on this repository: what Git may publish and where exam facts are stated."""
+"""Checks on this repository: what Git may publish, where exam facts are stated and the write-up index."""
 
 import os
 import re
@@ -72,6 +72,18 @@ class ExamFactsTests(unittest.TestCase):
         for row in rows:
             with self.subTest(row=row[:60]):
                 self.assertRegex(row, r"\]\(https://ine\.com/")
+
+
+class WriteupIndexTests(unittest.TestCase):
+    """The index must say what is really in the folder: no promised write-ups, no forgotten ones."""
+
+    def test_index_matches_the_folder(self):
+        folder = ROOT / "writeups"
+        published = {path.name for path in folder.glob("*.md")} - {"README.md", "TEMPLATE.md"}
+        index = (folder / "README.md").read_text("utf-8")
+        linked = set(re.findall(r"\]\(([\w.-]+\.md)\)", index)) - {"TEMPLATE.md"}
+        self.assertEqual(linked, published)
+        self.assertEqual("No write-ups published yet" in index, not published)
 
 
 if __name__ == "__main__":

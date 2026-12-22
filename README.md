@@ -4,9 +4,9 @@
 ![Cert](https://img.shields.io/badge/cert-eJPT%20%7C%20INE%20PTS-1f6feb)
 ![Focus](https://img.shields.io/badge/focus-cloud%20security-0aa)
 
-My study notes for the INE eJPT (Junior Penetration Tester) certification: methodology, command references by exam domain, and lab write-ups. Public so I can find them from any machine, and as a record of how I prepare.
+My study notes for the INE eJPT (Junior Penetration Tester) certification: methodology and command references by exam domain. Lab write-ups will follow: [none is published yet](writeups/README.md). Public so I can find them from any machine, and as a record of how I prepare.
 
-> **No exam content here.** These are my own notes from training material, public documentation and retired labs. Nothing in this repository comes from the certification exam, and I do not share exam questions, flags or answers. Write-ups cover retired machines and labs I built myself, never active targets.
+> **No exam content here.** These are my own notes from training material, public documentation and retired labs. Nothing in this repository comes from the certification exam, and I do not share exam questions, flags or answers. Write-ups will cover only retired machines and labs I built myself, never active targets.
 
 ## Contents
 
@@ -51,7 +51,7 @@ methodology/     the method I follow, plus the exam-day field guide
 quick-recall.md  one page to skim in the last days
 cloud/           how the eJPT fundamentals map to cloud security (my direction)
 assets/          diagrams
-writeups/        lab write-ups, structured like a small report
+writeups/        template and index for lab write-ups (none published yet)
 scripts/         check_docs.py, the documentation checker
 tests/           tests for the checker and for the repository rules
 ```
@@ -103,11 +103,11 @@ The notes are written from my own study of the INE PTS course, public documentat
 1. Read the module note, then do the matching practice. Each note ends with a short list of TryHackMe rooms for that topic.
 2. Follow [methodology/00-workflow.md](methodology/00-workflow.md) on every lab, even easy ones, so the method becomes a habit.
 3. When I get stuck, I do not add a note "try harder": I add the specific command or idea that unblocked me, in the right module.
-4. After each lab I write a short write-up and, honestly, a line in [methodology/mistakes-log.md](methodology/mistakes-log.md) about what I wasted time on.
+4. After each lab I add, honestly, a line in [methodology/mistakes-log.md](methodology/mistakes-log.md) about what I wasted time on. If the lab's rules allow it, it becomes a [write-up](writeups/README.md).
 
 ## Practice alongside the notes
 
-Reading is not enough for a practical exam. I pair these notes with hands-on labs, mostly the [TryHackMe Jr Penetration Tester path](https://tryhackme.com/path/outline/jrpenetrationtester), which covers enumeration, exploitation, web and privilege escalation in guided rooms, plus retired HTB and Metasploitable targets. Each module note lists the rooms that fit it. Every lab is a writeup opportunity: what I found, which tool, what the technique exploits.
+Reading is not enough for a practical exam. I pair these notes with hands-on labs, mostly the [TryHackMe Jr Penetration Tester path](https://tryhackme.com/path/outline/jrpenetrationtester), which covers enumeration, exploitation, web and privilege escalation in guided rooms, plus retired HTB and Metasploitable targets. Each module note lists the rooms that fit it. Every lab is a possible write-up: what I found, which tool, what the technique exploits.
 
 ## A note on the tools
 
