@@ -7,6 +7,27 @@
 *.pem
 id_rsa*
 id_ed25519*
+id_ecdsa*
+*.p12
+*.pfx
+*.ppk
+
+# Configuration files that usually hold credentials. Exact names, so that a note
+# called secrets.md or credentials.md can still be committed
+.env
+.env.*
+!.env.example
+.netrc
+.git-credentials
+.aws/
+credentials.json
+client_secret*.json
+secrets.yml
+secrets.yaml
+secrets.json
+*.tfvars
+*.tfstate
+*.tfstate.*
 
 # Raw tool output: write the lesson in the notes, keep the output local
 *.nmap
@@ -28,6 +49,7 @@ loot/
 *passwords*.lst
 *.kdbx
 
-# Editors and OS
+# Editors, OS and Python cache
 .DS_Store
 *.swp
+__pycache__/

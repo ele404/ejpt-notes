@@ -112,7 +112,9 @@ My own enumeration tools live in separate repositories ([reconmap](https://githu
 
 ## What never goes in here
 
-The `.gitignore` keeps lab VPN configs (`.ovpn`, keys), raw tool output (`.nmap`, `.gnmap`, `.xml`, captures) and anything taken from a target (`loot/`, hash and credential files) out of the repository. The lesson goes in the notes; the raw output stays on my machine.
+Lab VPN configs and keys, configuration files with credentials (`.env`, `credentials.json`, cloud and Terraform state files), raw tool output (`.nmap`, `.gnmap`, `.xml`, captures) and anything taken from a target (`loot/`, hash and credential files). The lesson goes in the notes; the raw output stays on my machine, outside this folder.
+
+The `.gitignore` lists the usual names of these files, but it is a safety net, not a guarantee: it does not see a password pasted into a note, a file with an unusual name, or a file that is already tracked. Read `git diff --staged` before every commit.
 
 ## Disclaimer
 
