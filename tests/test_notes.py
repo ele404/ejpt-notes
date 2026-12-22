@@ -1,6 +1,7 @@
-"""Checks on this repository: what Git may publish."""
+"""Checks on this repository: what Git may publish and where exam facts are stated."""
 
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -49,6 +50,28 @@ class GitignoreTests(unittest.TestCase):
         result = subprocess.run(["git", "ls-files", "--cached", "--ignored", "--exclude-standard"], cwd=ROOT,
                                 check=True, capture_output=True, text=True)
         self.assertEqual(result.stdout, "")
+
+
+class ExamFactsTests(unittest.TestCase):
+    """Exam numbers live in exam-facts.md only, each with its source."""
+
+    NUMBERS = re.compile(r"\b48[ -]?h(our)?|\b\d+ questions\b|\b70 ?%|\((35|25|15) ?%\)|\|\s*(35|25|15) ?%|open[ -]book",
+                         re.IGNORECASE)
+
+    def test_numbers_are_stated_in_one_page_only(self):
+        found = [f"{path.relative_to(ROOT)}:{number}: {line.strip()[:80]}"
+                 for path in sorted(ROOT.rglob("*.md")) if path.name != "exam-facts.md"
+                 for number, line in enumerate(path.read_text("utf-8").splitlines(), 1) if self.NUMBERS.search(line)]
+        self.assertEqual(found, [])
+
+    def test_every_fact_has_a_source_and_a_date(self):
+        text = (ROOT / "exam-facts.md").read_text("utf-8")
+        self.assertRegex(text, r"Last checked: \d{4}-\d{2}-\d{2}")
+        rows = [line for line in text.splitlines() if line.startswith("| ") and not line.startswith("| Fact")]
+        self.assertGreaterEqual(len(rows), 7)
+        for row in rows:
+            with self.subTest(row=row[:60]):
+                self.assertRegex(row, r"\]\(https://ine\.com/")
 
 
 if __name__ == "__main__":

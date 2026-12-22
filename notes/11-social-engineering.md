@@ -1,6 +1,6 @@
 # 11 - Social Engineering
 
-Added to the eJPT in the 2026 update. Social engineering targets people instead of systems: convincing someone to hand over information or access they should not. For a junior tester this is awareness plus the basics of a controlled phishing exercise, run only with explicit authorization and a defined scope.
+Not named in INE's [March 2026 announcement](../exam-facts.md#what-changed-in-march-2026), so I treat it as background, not as a confirmed exam topic. Social engineering targets people instead of systems: convincing someone to hand over information or access they should not. For a junior tester this is awareness plus the basics of a controlled phishing exercise, run only with explicit authorization and a defined scope.
 
 > Only ever against targets and people covered by a signed engagement. Phishing real people without written permission is illegal and harmful. Everything here assumes an authorized assessment with the client's knowledge, or a lab I own.
 
