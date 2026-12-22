@@ -108,7 +108,7 @@ Reading is not enough for a practical exam. I pair these notes with hands-on lab
 
 ## A note on the tools
 
-My own enumeration tools live in separate repositories ([reconmap](https://github.com/ele404/reconmap), [pentest-scripts](https://github.com/ele404/pentest-scripts)). These notes mostly use the standard Kali tools, because that is what an exam environment has, and because an exam is not the place to debug your own code. The custom tools are for building understanding and for the portfolio; the exam runs on nmap, nikto, gobuster, hydra, Metasploit and the like.
+My own enumeration tools live in separate repositories: [reconmap](https://github.com/ele404/reconmap) is public, pentest-scripts is not published yet. These notes mostly use the standard Kali tools (nmap, nikto, gobuster, hydra, Metasploit and the like), because they are the ones the course teaches, and because an exam is not the place to debug your own code. The custom tools are for building understanding and for the portfolio.
 
 ## What never goes in here
 
