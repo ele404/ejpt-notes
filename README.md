@@ -52,6 +52,8 @@ quick-recall.md  one page to skim in the last days
 cloud/           how the eJPT fundamentals map to cloud security (my direction)
 assets/          diagrams
 writeups/        lab write-ups, structured like a small report
+scripts/         check_docs.py, the documentation checker
+tests/           tests for the checker and for the repository rules
 ```
 
 Two ways in: `notes/` follows the course module by module (the order I study in), `domains/` groups the same ground by exam domain and weight (the order I revise in). The `notes/` files link down to the cheatsheets for the actual commands.
@@ -116,6 +118,16 @@ My own enumeration tools live in separate repositories: [reconmap](https://githu
 Lab VPN configs and keys, configuration files with credentials (`.env`, `credentials.json`, cloud and Terraform state files), raw tool output (`.nmap`, `.gnmap`, `.xml`, captures) and anything taken from a target (`loot/`, hash and credential files). The lesson goes in the notes; the raw output stays on my machine, outside this folder.
 
 The `.gitignore` lists the usual names of these files, but it is a safety net, not a guarantee: it does not see a password pasted into a note, a file with an unusual name, or a file that is already tracked. Read `git diff --staged` before every commit.
+
+## Checks
+
+```
+python3 scripts/check_docs.py              # local links, anchors, code blocks, SVG files
+python3 scripts/check_docs.py --external   # web links: only a missing page is an error
+python3 -m unittest                        # tests of the checker, .gitignore, exam facts in one place
+```
+
+Python 3 standard library only. The checks read the notes and never run the commands in them, and they say nothing about whether a command is correct. CI runs them on every pull request and once a month, together with a secret scan.
 
 ## Disclaimer
 
