@@ -1,6 +1,6 @@
 # Exam field guide
 
-The sheet I keep open during the exam. Not a script to paste: the eJPT lab is dynamic, so this is a decision tree. For each phase it says the first move, what to read in the output, and which file has the rest of the commands. Authorized exam lab only.
+The sheet I plan to keep open during the exam, if the [exam rules](../exam-facts.md#what-i-can-use-during-the-exam) allow notes. Not a script to paste: the eJPT lab is dynamic, so this is a decision tree. For each phase it says the first move, what to read in the output, and which file has the rest of the commands. Authorized exam lab only.
 
 How to read it: do the **first action**, look at **what it tells you**, then follow **→** to the file with the follow-up commands. When stuck, jump to [When stuck](#when-stuck).
 
@@ -96,9 +96,10 @@ In order, before hunting for a cleverer exploit:
 6. **A second interface** on a host I own — is there a subnet I have not pivoted into?
 7. Re-read the question. It usually points at the thing I missed.
 
-## Time management (48h, 45 questions)
+## Time management
 
-- Every domain has a minimum threshold, so do not pour all 48h into one host — spread across the network, come back.
+- Time limit, number of questions and pass mark: [exam facts](../exam-facts.md#format-and-rules).
+- Every domain counts, so do not pour all the time into one host — spread across the network, come back.
 - Sleep. People answer more on day 2 than they expect. A clear head finds the port you missed.
 - Keep notes clean enough that you can stop and resume without re-doing work.
 

@@ -59,7 +59,7 @@ A **second network interface** on a host you own = there is an internal subnet t
 
 ## Exam logistics
 
-- 48 hours, 45 questions, 70% overall **and** a minimum per domain: do not sink all the time into one host.
+- Time limit, questions, pass mark and allowed resources: [exam facts](exam-facts.md). Every domain counts: do not sink all the time into one host.
 - Answer questions in the portal as you go; screenshot evidence per answer.
 - Record every credential and host the moment you find it.
 - Sleep. Day 2 answers come easier than day 1 fears.

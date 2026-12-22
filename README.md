@@ -13,7 +13,7 @@ My study notes for the INE eJPT (Junior Penetration Tester) certification: metho
 - [Study roadmap](roadmap.md) — phase-by-phase plan with practice rooms
 - [Study notes by module](#study-notes-by-module) (01-12) · [by exam domain](#why-this-exists)
 - [Cheatsheets](#cheatsheets) · [Tools index](tools.md)
-- [On exam day](#on-exam-day) · [Quick recall](quick-recall.md)
+- [Exam facts](exam-facts.md) · [On exam day](#on-exam-day) · [Quick recall](quick-recall.md)
 - [From eJPT to the cloud](cloud/ejpt-to-cloud.md) — where I am taking this next
 - Method: [workflow](methodology/00-workflow.md) · [mistakes log](methodology/mistakes-log.md)
 
@@ -25,25 +25,26 @@ The same loop on every host: discover, scan, enumerate, exploit, post-exploit, a
 
 ## Why this exists
 
-A pentest exam is open-book but time-limited (the eJPT is a 48-hour practical). What saves time is not raw knowledge, it is having the right command ready and a method you trust, so you do not stare at an open shell wondering what to try next. These notes are built for that: short, organised the way the exam is organised, and honest about what I still get wrong.
+A practical pentest exam is time-limited. What saves time is not raw knowledge, it is having the right command ready and a method you trust, so you do not stare at an open shell wondering what to try next. These notes are built for that: short, organised the way the exam is organised, and honest about what I still get wrong.
 
-The eJPT has four domains, with these weights (INE, 2026):
+The eJPT has four domains, starting from the heaviest:
 
-| Domain | Weight | Notes |
-|---|---|---|
-| Host and Network Penetration Testing | 35% | [domains/host-network-pentesting.md](domains/host-network-pentesting.md) |
-| Assessment Methodologies | 25% | [domains/assessment-methodologies.md](domains/assessment-methodologies.md) |
-| Host and Network Auditing | 25% | [domains/host-network-auditing.md](domains/host-network-auditing.md) |
-| Web Application Penetration Testing | 15% | [domains/web-application-pentesting.md](domains/web-application-pentesting.md) |
+| Domain | Notes |
+|---|---|
+| Host and Network Penetration Testing | [domains/host-network-pentesting.md](domains/host-network-pentesting.md) |
+| Assessment Methodologies | [domains/assessment-methodologies.md](domains/assessment-methodologies.md) |
+| Host and Network Auditing | [domains/host-network-auditing.md](domains/host-network-auditing.md) |
+| Web Application Penetration Testing | [domains/web-application-pentesting.md](domains/web-application-pentesting.md) |
 
-Since the March 2026 update the exam has 45 questions and more weight on reconnaissance and web (Nikto, Gobuster, directory discovery, CMS and WordPress), plus new introductory content on social engineering and using generative AI during an engagement. The 48-hour practical format and the 70% pass mark (with a minimum in each domain) are unchanged.
+Weights, length, number of questions, pass mark and the March 2026 changes are in [exam-facts.md](exam-facts.md), with the official source of each value and the date I last checked it.
 
 ## Layout
 
 ```
 roadmap.md       phase-by-phase study plan with practice rooms
 notes/           study notes, one file per course module (01-12)
-domains/         the same material summarised by exam domain, with weights
+domains/         the same material summarised by exam domain
+exam-facts.md    exam format and rules, each with its official source
 cheatsheets/     quick references (nmap, enumeration, web, password attacks, privesc, windows...)
 tools.md         every tool by phase, linked to its cheatsheet
 methodology/     the method I follow, plus the exam-day field guide
@@ -69,8 +70,8 @@ Two ways in: `notes/` follows the course module by module (the order I study in)
 | [08](notes/08-exploitation.md) | Exploitation | Host & Network PT |
 | [09](notes/09-post-exploitation.md) | Post-Exploitation | Auditing / Host & Network PT |
 | [10](notes/10-web-http.md) | Web Applications and HTTP | Web Application PT |
-| [11](notes/11-social-engineering.md) | Social Engineering | Host & Network PT (2026) |
-| [12](notes/12-ai-for-pentesters.md) | Generative AI for Pentesters | Cross-cutting (2026) |
+| [11](notes/11-social-engineering.md) | Social Engineering | Host & Network PT |
+| [12](notes/12-ai-for-pentesters.md) | Generative AI for Pentesters | Cross-cutting (course added in 2026) |
 
 The notes are written from my own study of the INE PTS course, public documentation and retired labs, in my own words. No slides, transcripts or exam material are copied here.
 
@@ -93,7 +94,7 @@ The notes are written from my own study of the INE PTS course, public documentat
 
 ## On exam day
 
-[methodology/exam-field-guide.md](methodology/exam-field-guide.md) is the one page I keep open during the exam: for each phase, the first command to run, what to read in the output, and which file has the follow-ups. It is a decision tree, not a script, because the lab is dynamic.
+[methodology/exam-field-guide.md](methodology/exam-field-guide.md) is the one page I plan to keep at hand on exam day, if the [exam rules](exam-facts.md#what-i-can-use-during-the-exam) allow notes: for each phase, the first command to run, what to read in the output, and which file has the follow-ups. It is a decision tree, not a script, because the lab is dynamic.
 
 ## How I use it during preparation
 

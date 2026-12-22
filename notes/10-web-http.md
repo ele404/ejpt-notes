@@ -1,6 +1,6 @@
 # 10 - Web Applications and HTTP
 
-The web domain grew in the March 2026 eJPT update, so this matters more than it used to. The foundation is understanding HTTP itself, then enumerating and testing the app on top of it. Authorized targets only.
+The web training grew in the [March 2026 eJPT update](../exam-facts.md#what-changed-in-march-2026), so this matters more than it used to. The foundation is understanding HTTP itself, then enumerating and testing the app on top of it. Authorized targets only.
 
 ## HTTP, the protocol everything rides on
 

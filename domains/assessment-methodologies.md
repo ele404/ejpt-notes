@@ -1,4 +1,6 @@
-# Assessment Methodologies (25%)
+# Assessment Methodologies
+
+Exam weight: see [exam facts](../exam-facts.md#format-and-rules).
 
 Information gathering, scanning, enumeration, vulnerability identification. This is the foundation: the other domains depend on doing this well.
 

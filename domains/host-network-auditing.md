@@ -1,4 +1,6 @@
-# Host and Network Auditing (25%)
+# Host and Network Auditing
+
+Exam weight: see [exam facts](../exam-facts.md#format-and-rules).
 
 Post-exploitation: once you are on a host, what do you learn and gather. Credential harvesting, enumerating information from files, file transfers.
 
