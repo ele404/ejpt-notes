@@ -9,6 +9,7 @@ import threading
 import unittest
 from pathlib import Path
 from unittest import mock
+from urllib.error import HTTPError
 
 from scripts import check_docs
 
@@ -155,6 +156,13 @@ class ExternalLinkTests(DocsTestCase):
         self.write("README.md", f"[a]({self.url}/busy) [b]({self.url}/login) [c]({closed})")
         code, out = self.check("--external")
         self.assertEqual((code, out.count("WARNING"), out.count("ERROR")), (0, 3, 0), out)
+
+    def test_error_answers_are_closed(self):
+        body = io.BytesIO(b"not found")
+        error = HTTPError("http://x.test", 404, "Not Found", {}, body)
+        with mock.patch("scripts.check_docs.urlopen", side_effect=error):
+            self.assertEqual(check_docs.ask("http://x.test"), ("error", "HTTP 404"))
+        self.assertTrue(body.closed)
 
     def test_local_check_never_uses_the_network(self):
         self.write("README.md", f"[x]({self.url}/missing)")
