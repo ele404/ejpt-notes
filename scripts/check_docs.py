@@ -139,6 +139,7 @@ def ask(url, timeout=15):
         with urlopen(Request(url, headers={"User-Agent": "check_docs"}), timeout=timeout) as answer:
             return "ok", str(answer.status)
     except HTTPError as exc:
+        exc.close()                                      # it is also an open answer
         return "error" if exc.code in (404, 410) else "warning", f"HTTP {exc.code}"
     except (OSError, ValueError) as exc:                 # no network, timeout, malformed address
         return "warning", str(getattr(exc, "reason", exc))
