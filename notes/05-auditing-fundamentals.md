@@ -52,7 +52,7 @@ sudo apt install lynis
 sudo lynis audit system        # full local audit; read the warnings and suggestions at the end
 ```
 
-The workflow the course follows: write a baseline security policy, audit the server against it with Lynis, remediate what it finds, then run a pentest to confirm the remediation held. This lines up with my own ansible-ubuntu-hardening project (not published yet), which applies a hardening baseline as code.
+The workflow the course follows: write a baseline security policy, audit the server against it with Lynis, remediate what it finds, then run a pentest to confirm the remediation held. This lines up with my own [ansible-ubuntu-hardening](https://github.com/ele404/ansible-ubuntu-hardening) project, which applies a hardening baseline as code.
 
 ## Practice
 

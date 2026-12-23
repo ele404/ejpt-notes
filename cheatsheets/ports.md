@@ -30,4 +30,4 @@ The commands per service are in [enumeration.md](enumeration.md); web ports in [
 
 - Non-standard ports hide standard services. A full TCP scan plus `-sV` catches them; the port number is a hint, the version scan is the truth.
 - UDP is easy to miss: SNMP, DNS and TFTP all live there.
-- "Unauthenticated access" services (FTP anon, NFS, SNMP, Redis, VNC None) are the fastest wins and the first things to check. My service-checks script (not published yet) automates these checks.
+- "Unauthenticated access" services (FTP anon, NFS, SNMP, Redis, VNC None) are the fastest wins and the first things to check. My [service-checks](https://github.com/ele404/pentest-scripts#service-checks) script automates these checks.

@@ -52,6 +52,15 @@ class GitignoreTests(unittest.TestCase):
         self.assertEqual(result.stdout, "")
 
 
+class PublishedProjectsTests(unittest.TestCase):
+    """EN-06: my tools are public, so a note must link them instead of calling them unpublished."""
+
+    def test_no_note_calls_a_project_unpublished(self):
+        for path in sorted(ROOT.rglob("*.md")):
+            with self.subTest(file=path.relative_to(ROOT).as_posix()):
+                self.assertNotRegex(path.read_text("utf-8"), r"(?i)\(not published yet\)|is not published yet")
+
+
 class ExamFactsTests(unittest.TestCase):
     """Exam numbers live in exam-facts.md only, each with its source."""
 
