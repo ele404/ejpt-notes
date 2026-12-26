@@ -1,4 +1,4 @@
-# ejpt-notes
+# ejptv2-notes
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 ![Cert](https://img.shields.io/badge/cert-eJPT%20%7C%20INE%20PTS-1f6feb)
